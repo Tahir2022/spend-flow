@@ -245,5 +245,24 @@ function handleAdd() {
             date: new Date().toISOString(),
             created: new Date().toISOString() 
         };
+        transactions.push(newT);
     }
+
+    saveData();
+    clearForm();
+}
+
+function clearForm() {
+    descInput.value = '';
+    amountInput.value = '';
+    categorySelect.value = 'Food';
+    document.querySelector('input[name="type"][value="expense"]').checked = true;
+    editingId = null;
+    addBtn.innerHTML = '<i class="fas fa-plus"></i> Add';
+    addBtn.style.background = '';
+}
+
+function clearAll() {
+    if (transactions.length === 0) return;
+    if (confirm('Delete all transactions ? This can not be undone.'))
 }

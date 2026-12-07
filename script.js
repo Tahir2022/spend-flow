@@ -171,6 +171,40 @@ function renderChart() {
                 labels: ['No Data'],
                 datasets: [{data: [1], backgroundColor: ['#e5e7eb']}]
             },
-        })
+            options: {
+                Responsive: true,
+                maintainsAspectRatio: false,
+                plugins: {legend: {display: false}},
+                cutout: '70%',
+            }
+        });
+        return ;
     }
+
+    chartInstance = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: data,
+            datasets: [{
+                data: data,
+                backgroundColor: colors.slice(0, labels.length),
+                borderWidth: 0,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainsAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        boxWidth: 12,
+                        font: {size: 12},
+                        padding: 12,
+                        color: getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || '#1a1a2e'
+                    }
+                }
+            }
+        }
+    })
 }

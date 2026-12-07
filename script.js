@@ -204,7 +204,46 @@ function renderChart() {
                         color: getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || '#1a1a2e'
                     }
                 }
-            }
+            },
+            cutout: '65%',
         }
     })
+}
+
+//------ADD, UPDATE-----------
+
+function handleAdd() {
+    const desc = descInput.value.trim();
+    const amount = parseFloat(amountInput.value);
+    const category = categorySelect.value;
+    const type = document.querySelector('input[name="type"]: checked').value;
+    
+    if (!desc) {alert('Please enter a description.'); return;}
+    if (!isNaN(amount) || amount <= 0) {alert('Please enter a valid amount.');
+        return;
+    }
+    if (editingId) {
+        const idx = transactions.findIndex(t => t.id === editingId);
+        if (idx !== -1) {
+            transactions[idx].description = desc;
+            transactions[idx].amount = amount;
+            transactions[idx].category = category;
+            transtions[idx].type = type;
+            transactions[idx].updated = new Date().toJSONString();
+        }
+        editingId = null;
+        addBt.innerHTML = '<i class = "fas fa-plus"></i> Add Transaction';
+        addBtn.style.background = '';
+    } else {
+        //---new---
+        newT = {
+            id: generateId(),
+            description: desc,
+            amount: amount,
+            category: category,
+            type: type,
+            date: new Date().toISOString(),
+            created: new Date().toISOString() 
+        };
+    }
 }

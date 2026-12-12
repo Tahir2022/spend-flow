@@ -264,5 +264,21 @@ function clearForm() {
 
 function clearAll() {
     if (transactions.length === 0) return;
-    if (confirm('Delete all transactions ? This can not be undone.'))
+    if (confirm('Delete all transactions ? This can not be undone.')) {
+        transactions = [];
+        saveData();
+        renderAll();
+    }
 }
+
+//-----------Theme--------------
+
+let darkMode = false;
+themeToggle.addEventListener('click', () => {
+    darkMode = !darkMode;
+    document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light');
+
+    themeIcon.className = darkMode ? 'fas fa-sun' : 'fas fa-moon';
+    //----re render chart to update colors
+    renderChart();
+})

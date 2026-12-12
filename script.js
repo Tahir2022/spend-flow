@@ -219,7 +219,7 @@ function handleAdd() {
     const type = document.querySelector('input[name="type"]: checked').value;
     
     if (!desc) {alert('Please enter a description.'); return;}
-    if (!isNaN(amount) || amount <= 0) {alert('Please enter a valid amount.');
+    if (isNaN(amount) || amount <= 0) {alert('Please enter a valid amount.');
         return;
     }
     if (editingId) {
@@ -228,7 +228,7 @@ function handleAdd() {
             transactions[idx].description = desc;
             transactions[idx].amount = amount;
             transactions[idx].category = category;
-            transtions[idx].type = type;
+            transactions[idx].type = type;
             transactions[idx].updated = new Date().toJSONString();
         }
         editingId = null;
@@ -281,4 +281,25 @@ themeToggle.addEventListener('click', () => {
     themeIcon.className = darkMode ? 'fas fa-sun' : 'fas fa-moon';
     //----re render chart to update colors
     renderChart();
-})
+});
+
+//---------Event Listeners-------------
+addBtn.addEventListener('click', handleAdd);
+document.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' && e.target.closest('.add-form')){
+        handleAdd();
+    }
+});
+
+clearAllBtn.addEventListener('click', clearAll);
+filterCategory.addEventListener('change', renderList);
+fiilterType.addEventListener('change', renderList);
+
+//-------initialization----------------
+loadData();
+renderAll();
+
+//---------deafault category on load--------
+
+categorySelect.value = 'Food';
+console.log(' Expense Tracker loaded. Data: ', transactions.length, 'transactions');
